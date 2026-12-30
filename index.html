@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Julia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap" rel="stylesheet" />
+</head>
+
+<style>
+  * { cursor: url('https://cur.cursors-4u.net/cursors/cur-9/cur839.cur'), auto; }
+
+  body {
+    font-family: 'Poppins', Arial, Helvetica, sans-serif;
+    font-style: italic;
+    background-image: url(./img/wa);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-attachment: fixed;
+  }
+
+  .texto-normal, .texto-normal2 { font-size: 16px; }
+
+  li { font-size: 12px; }
+
+  .custom-text {
+    text-transform: uppercase;
+    font-size: 15px;
+    text-overflow: initial;
+    font-weight: bolder;
+  }
+
+  span { background-color: white; color: black; text-transform: uppercase; }
+
+  .pedido-namoro {
+    width: 90%;
+    max-width: 650px;
+    margin: 70px auto 50px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.88);
+    border: 2px solid white;
+    box-shadow: 8px 8px 0px #E9D5FF;
+  }
+
+  .pedido-numero { color: #E9D5FF; font-size: 14px; margin-bottom: 25px; }
+  .pedido-titulo { font-size: clamp(20px, 5vw, 28px); line-height: 1.5; margin-bottom: 25px; }
+
+  .pedido-texto {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e5e5e5;
+    max-width: 540px;
+    margin: 0 auto 30px;
+  }
+
+  .pedido-pergunta {
+    color: #E9D5FF;
+    font-size: clamp(16px, 4vw, 22px);
+    line-height: 1.6;
+    margin-bottom: 30px;
+    font-weight: bold;
+  }
+
+  .pedido-botoes {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .pedido-botao {
+    padding: 15px 28px;
+    font-size: 14px;
+    border: 2px solid white;
+    transition: 0.2s ease;
+    font-weight: bold;
+  }
+
+  .pedido-botao:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0px #E9D5FF; }
+
+  /* SIM = azul-marinho | NAO = vermelho */
+  .botao-sim { background-color: #1e3a5f; color: #ffffff; border-color: #93c5fd; }
+  .botao-nao { background-color: #dc2626; color: #ffffff; border-color: #fca5a5; }
+
+  .pedido-resultado {
+    display: none;
+    margin-top: 30px;
+    padding-top: 25px;
+    border-top: 1px solid #555;
+  }
+
+  .pedido-resultado h2 { color: #E9D5FF; font-size: 20px; line-height: 1.7; margin-bottom: 15px; }
+  .pedido-resultado p { font-size: 16px; line-height: 1.7; color: #ddd; }
+
+  .pedido-voltar {
+    margin-top: 25px;
+    padding: 10px 18px;
+    background: transparent;
+    color: white;
+    border: 1px solid #777;
+    font-size: 12px;
+  }
+
+  @media (max-width: 768px) {
+    body { background-image: none !important; }
+
+    .pedido-namoro {
+      width: 92%;
+      margin: 45px auto 40px;
+      padding: 35px 20px;
+      box-shadow: 5px 5px 0px #E9D5FF;
+    }
+
+    .pedido-texto { font-size: 16px; }
+    .pedido-botoes { flex-direction: column; }
+    .pedido-botao { width: 80%; max-width: 260px; }
+  }
+
+  /* ===================== TEMA CLARO — detalhes em vermelho e azul-marinho ===================== */
+  html:not(.dark) .pedido-namoro,
+  html:not(.dark) .contador-namoro {
+    background: #f8fafc;
+    border-color: #1e3a5f;
+    box-shadow: 8px 8px 0px #f87171;
+    color: #1a1a1a;
+  }
+
+  html:not(.dark) .pedido-titulo,
+  html:not(.dark) .pedido-texto,
+  html:not(.dark) .pedido-resultado p,
+  html:not(.dark) .contador-dias-numero { color: #1a1a1a; }
+
+  html:not(.dark) .pedido-numero,
+  html:not(.dark) .pedido-pergunta,
+  html:not(.dark) .pedido-resultado h2,
+  html:not(.dark) .contador-tempo-total { color: #dc2626; }
+
+  html:not(.dark) .contador-progresso-container {
+    background-color: #e2e8f0;
+    border-color: #1e3a5f;
+  }
+
+  html:not(.dark) .contador-progresso-barra { background-color: #1e3a5f; }
+
+  html:not(.dark) .contador-labels,
+  html:not(.dark) .contador-labels span {
+    color: #1e3a5f;
+    background-color: transparent;
+  }
+
+  html:not(.dark) .contador-avatar { border-color: #1e3a5f; }
+
+  html:not(.dark) .contador-heart { color: #dc2626; }
+
+  html:not(.dark) .contador-nome { color: #1e3a5f; }
+
+  /* SIM = azul-marinho | NAO = vermelho (tema claro) */
+  html:not(.dark) .botao-sim {
+    background-color: #1e3a5f;
+    color: #ffffff;
+    border-color: #0f2744;
+  }
+
+  html:not(.dark) .botao-nao {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #991b1b;
+  }
+
+  html:not(.dark) .pedido-voltar { color: #1e3a5f; border-color: #1e3a5f; }
+
+  html:not(.dark) .botao-compartilhar {
+    background-color: #dc2626;
+    color: #ffffff;
+    border-color: #991b1b;
+  }
+
+  html:not(.dark) .mensagem-personalizada {
+    background-color: #ffffff;
+    color: #1a1a1a;
+    border-color: #1e3a5f;
+  }
+
+  html:not(.dark) .mensagem-personalizada::placeholder { color: #666; }
+
+  html:not(.dark) .contador-mensagem,
+  html:not(.dark) .contador-mensagem span {
+    color: #1e3a5f;
+    background-color: transparent;
+  }
+
+  html:not(.dark) .pedido-botao:hover,
+  html:not(.dark) .botao-compartilhar:hover { box-shadow: 5px 5px 0px #1e3a5f; }
+  /* ========================================================================================= */
+
+  .botao-compartilhar {
+    background: #E9D5FF;
+    color: #000;
+    border: 2px solid white;
+    margin: 20px auto 10px;
+    display: block;
+    cursor: pointer;
+    transition: 0.2s ease;
+  }
+
+  .botao-compartilhar:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 #fff; }
+
+  .mensagem-personalizada {
+    display: block;
+    width: 100%;
+    min-height: 140px;
+    margin-top: 15px;
+    padding: 15px;
+    box-sizing: border-box;
+    background: #111;
+    color: white;
+    border: 2px solid #E9D5FF;
+    border-radius: 0;
+    outline: none;
+    font-size: 16px;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .mensagem-personalizada:focus { border-color: white; box-shadow: 5px 5px 0 #E9D5FF; }
+  .mensagem-personalizada::placeholder { color: #888; }
+
+  .contador-mensagem {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: right;
+    margin-top: 5px;
+    font-size: 12px;
+    color: #999;
+  }
+
+  .contador-namoro {
+    width: 90%;
+    max-width: 650px;
+    margin: 70px auto 40px;
+    padding: 40px 30px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.88);
+    border: 2px solid white;
+    box-shadow: 8px 8px 0px #E9D5FF;
+  }
+
+  .contador-avatars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+  }
+
+  .contador-avatar-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .contador-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #E9D5FF;
+    background-color: #333;
+  }
+
+  .contador-nome {
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    background: transparent;
+    line-height: 1.2;
+  }
+
+  .contador-heart {
+    color: #E9D5FF;
+    font-size: 24px;
+    animation: pulse 1.5s infinite;
+    align-self: flex-start;
+    margin-top: 33px;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .contador-dias-numero { font-size: 22px; color: white; margin-bottom: 30px; font-weight: bold; }
+
+  .contador-progresso-container {
+    width: 100%;
+    height: 14px;
+    background-color: #333;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    overflow: hidden;
+    border: 1px solid #555;
+    position: relative;
+  }
+
+  .contador-progresso-barra {
+    height: 100%;
+    background-color: #E9D5FF;
+    width: 0%;
+    border-radius: 10px;
+    transition: width 1s ease;
+  }
+
+  .contador-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #aaa;
+    margin-bottom: 25px;
+  }
+
+  .contador-tempo-total {
+    font-size: 16px;
+    color: #E9D5FF;
+    line-height: 1.5;
+    text-transform: uppercase;
+    font-weight: bold;
+  }
+
+  @media (max-width: 768px) {
+    .contador-namoro {
+      margin: 40px auto 30px;
+      padding: 35px 20px;
+      box-shadow: 5px 5px 0px #E9D5FF;
+    }
+    .contador-avatar { width: 70px; height: 70px; }
+    .contador-dias-numero { font-size: 18px; }
+    .contador-nome { font-size: 11px; }
+    .contador-heart { margin-top: 23px; }
+  }
+</style>
+
+<body class="bg-[#0a0a0a] text-white mt-2 p-3">
+
+  <center>
+    <div>
+      <button id="theme-toggle" class="p-2 rounded-md h transition flex items-center justify-center">
+        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" class="text-black h-6 w-6 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" />
+        </svg>
+        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v2m0 14v2m9-9h2m-18 0H3m15.364-6.364l1.414 1.414M4.222 19.778l1.414-1.414M19.778 19.778l-1.414-1.414M4.222 4.222l1.414 1.414M12 8a4 4 0 100 8 4 4 0 000-8z" />
+        </svg>
+      </button>
+    </div>
+  </center>
+
+  <section class="contador-namoro">
+    <div class="contador-avatars">
+      <div class="contador-avatar-item">
+        <img src="a22c99e441a0569c1de80c4999f9ee4c.jpg" alt="Eric" class="contador-avatar">
+        <div class="contador-nome">Eric</div>
+      </div>
+      <div class="contador-heart">❤️</div>
+      <div class="contador-avatar-item">
+        <img src="a8a8dbd87aa683854977b9ac791e85e1.jpg" alt="Ana Julia" class="contador-avatar">
+        <div class="contador-nome">Ana Julia</div>
+      </div>
+    </div>
+    <div class="contador-dias-numero" id="days-count">0 dias</div>
+    <div class="contador-progresso-container">
+      <div class="contador-progresso-barra" id="progress-bar" style="width: 0%;"></div>
+    </div>
+    <div class="contador-labels">
+      <span>Começo</span>
+      <span id="next-milestone">100 Dias</span>
+    </div>
+    <div class="contador-tempo-total" id="full-date">Juntos há 0 dias</div>
+  </section>
+
+  <section class="pedido-namoro">
+    <div class="pedido-numero">[ Ana Julia ]</div>
+    <h1 class="pedido-titulo">TENHO UMA PERGUNTA...</h1>
+    <p class="pedido-texto">
+      Mesmo que a gente não se conheça a muito tempo, esse tempo que a gente ta junto eu to muito feliz e você ta sendo importante pra mim cada dia mais, eu já te amo tanto que você nem imagina.<br><br>
+      Eu sei que eu já te pedi em namoro por mensagem (vou continuar te pedindo todos os dias), mas eu sinto que não foi o suficiente sabe, que deveria ter um pedido <br> mais organizado e bonitinho,
+      por isso eu tenho uma pergunta pra você:
+    </p>
+    <div class="pedido-pergunta">VOCÊ ACEITA NAMORAR COMIGO?</div>
+
+    <div class="pedido-botoes" id="pedidoBotoes">
+      <button type="button" class="pedido-botao botao-sim" onclick="responderSim()">SIM</button>
+      <button type="button" class="pedido-botao botao-nao" onclick="responderNao()">NAO</button>
+    </div>
+
+    <div class="pedido-resultado" id="pedidoResultado">
+      <h2 id="resultadoTitulo"></h2>
+      <p id="resultadoTexto"></p>
+      <div id="areaMensagemSim" style="display: none;">
+        <p style="font-size: 15px; color: #ccc; margin-top: 20px; margin-bottom: 10px;"></p>
+        <textarea id="mensagemPersonalizada" class="mensagem-personalizada" maxlength="500" placeholder="Escreva uma mensagem para mim...  ❤️"></textarea>
+        <div class="contador-mensagem"><span id="contadorMensagem">0</span>/500</div>
+        <button type="button" class="pedido-botao botao-compartilhar" onclick="compartilharSim()">💌 COMPARTILHAR COM ELE</button>
+      </div>
+      <button type="button" class="pedido-voltar" onclick="voltarPedido()">VOLTAR</button>
+    </div>
+  </section>
+
+</body>
+
+<script>
+  // Contagem zerada: começa hoje à meia-noite (0 dias)
+  const startDate = new Date();
+  startDate.setHours(0, 0, 0, 0);
+
+  function updateCounter() {
+    const now = new Date();
+    const diffMs = now.getTime() - startDate.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+    document.getElementById('days-count').textContent = diffDays + ' dias';
+    const progressPercentage = (diffDays % 100);
+    document.getElementById('progress-bar').style.width = progressPercentage + '%';
+    const nextMilestone = (Math.floor(diffDays / 100) + 1) * 100;
+    document.getElementById('next-milestone').textContent = nextMilestone + ' Dias';
+    let years = now.getFullYear() - startDate.getFullYear();
+    let months = now.getMonth() - startDate.getMonth();
+    let days = now.getDate() - startDate.getDate();
+    if (days < 0) {
+      months--;
+      const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+      days += lastMonth.getDate();
+    }
+    if (months < 0) {
+      years--;
+      months += 12;
+    }
+    let fullDateText = '';
+    if (years > 0) {
+      fullDateText = `Juntos há ${years} ${years === 1 ? 'ano' : 'anos'}, ${months} ${months === 1 ? 'mês' : 'meses'} e ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    } else if (months > 0) {
+      fullDateText = `Juntos há ${months} ${months === 1 ? 'mês' : 'meses'} e ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    } else {
+      fullDateText = `Juntos há ${days} ${days === 1 ? 'dia' : 'dias'}`;
+    }
+    document.getElementById('full-date').textContent = fullDateText;
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 1000);
+
+  const button = document.getElementById('theme-toggle');
+  const html = document.documentElement;
+  const iconSun = document.getElementById('icon-sun');
+  const iconMoon = document.getElementById('icon-moon');
+
+  if (button) {
+    button.addEventListener('click', () => {
+      html.classList.toggle('dark');
+      if (html.classList.contains('dark')) {
+        document.body.classList.add('bg-[#0a0a0a]', 'text-white');
+        document.body.classList.remove('bg-white', 'text-black');
+        iconSun.classList.remove('hidden');
+        iconMoon.classList.add('hidden');
+      } else {
+        document.body.classList.add('bg-white', 'text-black');
+        document.body.classList.remove('bg-[#0a0a0a]', 'text-white');
+        iconSun.classList.add('hidden');
+        iconMoon.classList.remove('hidden');
+      }
+    });
+  }
+
+  function responderSim() {
+    const resultado = document.getElementById('pedidoResultado');
+    const titulo = document.getElementById('resultadoTitulo');
+    const botoes = document.getElementById('pedidoBotoes');
+    const areaMensagem = document.getElementById('areaMensagemSim');
+    resultado.style.display = 'block';
+    titulo.innerText = 'EU TE AMO ANA JULIA❤️';
+    botoes.style.display = 'none';
+    areaMensagem.style.display = 'block';
+  }
+
+  function responderNao() {
+    const resultado = document.getElementById('pedidoResultado');
+    const titulo = document.getElementById('resultadoTitulo');
+    const texto = document.getElementById('resultadoTexto');
+    const botoes = document.getElementById('pedidoBotoes');
+    const areaMensagem = document.getElementById('areaMensagemSim');
+    resultado.style.display = 'block';
+    titulo.innerText = 'VAI ACEITAR SIM.';
+    texto.innerText = '';
+    botoes.style.display = 'none';
+    areaMensagem.style.display = 'none';
+  }
+
+  function voltarPedido() {
+    document.getElementById('pedidoResultado').style.display = 'none';
+    document.getElementById('pedidoBotoes').style.display = 'flex';
+    document.getElementById('areaMensagemSim').style.display = 'none';
+    document.getElementById('mensagemPersonalizada').value = '';
+    document.getElementById('contadorMensagem').innerText = '0';
+  }
+
+  const campoMensagem = document.getElementById('mensagemPersonalizada');
+  const contadorMensagem = document.getElementById('contadorMensagem');
+
+  if (campoMensagem) {
+    campoMensagem.addEventListener('input', function () {
+      contadorMensagem.innerText = this.value.length;
+    });
+  }
+
+  function compartilharSim() {
+    const campo = document.getElementById('mensagemPersonalizada');
+    const mensagem = campo.value.trim();
+    if (!mensagem) {
+      alert('escreva uma mensagem antes de compartilhar ❤️');
+      campo.focus();
+      return;
+    }
+    const mensagemFinal = mensagem;
+    if (navigator.share) {
+      navigator.share({ title: 'eu aceitei ❤️', text: mensagemFinal }).catch(function () {});
+      return;
+    }
+    copiarMensagem(mensagemFinal);
+  }
+
+  function copiarMensagem(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(texto)
+        .then(function () {
+          alert('mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️');
+        })
+        .catch(function () {
+          copiarMensagemFallback(texto);
+        });
+      return;
+    }
+    copiarMensagemFallback(texto);
+  }
+
+  function copiarMensagemFallback(texto) {
+    const area = document.createElement('textarea');
+    area.value = texto;
+    area.style.position = 'fixed';
+    area.style.left = '-9999px';
+    area.style.top = '0';
+    document.body.appendChild(area);
+    area.focus();
+    area.select();
+    try {
+      document.execCommand('copy');
+      alert('mensagem copiada! agora e so colar no Discord ou em outro aplicativo ❤️');
+    } catch (erro) {
+      alert('nao consegui copiar automaticamente. selecione e copie a mensagem manualmente.');
+    }
+    document.body.removeChild(area);
+  }
+
+  const searchInput = document.getElementById('searchInput');
+  const products = document.querySelectorAll('.product');
+
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      const searchTerm = searchInput.value.toLowerCase();
+      products.forEach(product => {
+        const title = product.querySelector('p.font-semibold')?.textContent.toLowerCase() || '';
+        const description = product.querySelector('p.text-xs')?.textContent.toLowerCase() || '';
+        if (title.includes(searchTerm) || description.includes(searchTerm)) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    });
+  }
+</script>
+
+</html>
